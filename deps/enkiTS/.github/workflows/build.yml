@@ -5,7 +5,6 @@ on:
         branches: [ master, dev ]
     workflow_dispatch:
 permissions:
-    statuses: write
     contents: read
 
 jobs:
@@ -19,7 +18,9 @@ jobs:
             CXXFLAGS: -Werror
 
         steps:
-            - uses: actions/checkout@v3
+            - uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3
+              with:
+                persist-credentials: false
 
             - name: Configure static library
               run: cmake -S . -B build-static -D ENKITS_SANITIZE=ON
@@ -45,7 +46,9 @@ jobs:
             CXXFLAGS: -Werror
 
         steps:
-            - uses: actions/checkout@v3
+            - uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3
+              with:
+                persist-credentials: false
 
             - name: Configure static library
               run: cmake -S . -B build-static -D ENKITS_SANITIZE=ON
@@ -65,8 +68,10 @@ jobs:
         name: Linux, zig
         runs-on: ubuntu-latest
         steps:
-          - uses: actions/checkout@v3
-          - uses: mlugg/setup-zig@v2
+          - uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3
+            with:
+              persist-credentials: false
+          - uses: mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29 # v2
             with:
               version: 0.16.0
 
@@ -88,7 +93,9 @@ jobs:
             CFLAGS: -Werror
             CXXFLAGS: -Werror
         steps:
-            - uses: actions/checkout@v3
+            - uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3
+              with:
+                persist-credentials: false
 
             - name: Configure static library
               run: cmake -S . -B build-static -D ENKITS_SANITIZE=ON
@@ -111,10 +118,12 @@ jobs:
             CFLAGS: /WX
             CXXFLAGS: /WX
         steps:
-            - uses: actions/checkout@v3
+            - uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3
+              with:
+                persist-credentials: false
 
             - name: Setup MSVC dev command prompt
-              uses: TheMrMilchmann/setup-msvc-dev@v3
+              uses: TheMrMilchmann/setup-msvc-dev@ced9887c29958f18f71b18c99d9eb0837859434c # v3
               with:
                 arch: x64
 
@@ -136,8 +145,10 @@ jobs:
         name: Win32 (Windows, zig)
         runs-on: windows-latest
         steps:
-        - uses: actions/checkout@v3
-        - uses: mlugg/setup-zig@v2
+        - uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3
+          with:
+            persist-credentials: false
+        - uses: mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29 # v2
           with:
             version: 0.16.0
 
