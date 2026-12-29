@@ -129,7 +129,7 @@ This prompt is designed to be re-run. Each run audits a single pinned `BASELINE_
 4. **Previous run.** If `AUDIT_REPORT_FINDINGS.md` already exists, read it before anything else. Every finding in it gets a row in the Regression Ledger (section 6), re-verified from scratch: never copy a previous verdict forward.
 5. **Network and host capabilities.** You need outbound HTTPS to github.com, raw.githubusercontent.com{{NETWORK_EXTRA}}. Probe what this host can do ({{HOST_PROBES}}) and record it. When a check cannot run here, the claim is `UNVERIFIABLE` with the exact reason. A claim is never `VERIFIED` by inference, by reading the code alone, or because a test says so.
 
-**Hard limits (all subagents):** no package publishing, no `git push`, no tags, no GitHub writes (issues, comments, PRs), no real API keys or credentials in any command, file or report (generate throwaway keys and dummy values), no destructive command outside `$AUDIT_TMP`{{EXTRA_LIMITS}}. Read-only against the real checkout.
+**Hard limits (all subagents):** no package publishing, no `git push`, no tags, no GitHub writes (issues, comments, PRs), no real API keys or credentials in any command, file or report (generate throwaway keys and dummy values), no destructive command outside `$AUDIT_TMP`{{EXTRA_LIMITS}}. Read-only against the real checkout. When running repository-controlled test suites, build scripts, or package installs from untrusted code, execute them inside an isolated, credential-free sandbox (e.g. a disposable container without host tokens, SSH keys, or home-directory mounts) rather than directly on the host.
 
 ---
 
